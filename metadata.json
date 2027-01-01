@@ -1,0 +1,6 @@
+{
+  "name": "watchmypool.com",
+  "description": "Every pool visit. Properly documented. Pool service reporting software for independent pool technicians and small service businesses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

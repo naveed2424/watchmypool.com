@@ -13,10 +13,10 @@ import {
 } from 'lucide-react';
 import { Link } from './RouterContext.tsx';
 
-const HERO_IMG = '/src/assets/images/hero_pool_maintenance_1798765043434.jpg';
-const TESTING_IMG = '/src/assets/images/pool_water_testing_1798765044102.jpg';
-const EQUIPMENT_IMG = '/src/assets/images/pool_equipment_pad_1798765045013.jpg';
-const LAP_IMG = '/src/assets/images/pool_commercial_lap_1798765044766.jpg';
+const HERO_IMG = `${import.meta.env.BASE_URL}src/assets/images/hero_pool_maintenance_1798765043434.jpg`;
+const TESTING_IMG = `${import.meta.env.BASE_URL}src/assets/images/pool_water_testing_1798765044102.jpg`;
+const EQUIPMENT_IMG = `${import.meta.env.BASE_URL}src/assets/images/pool_equipment_pad_1798765045013.jpg`;
+const LAP_IMG = `${import.meta.env.BASE_URL}src/assets/images/pool_commercial_lap_1798765044766.jpg`;
 
 const FEATURES = [
   {

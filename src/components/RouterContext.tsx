@@ -12,6 +12,18 @@ const RouterContext = createContext<RouterContextValue>({
   navigate: () => {},
 });
 
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+function appPath(pathname: string) {
+  if (!BASE_PATH) return pathname || '/';
+  if (pathname === BASE_PATH || pathname === `${BASE_PATH}/`) return '/';
+  return pathname.startsWith(`${BASE_PATH}/`) ? pathname.slice(BASE_PATH.length) : pathname;
+}
+
+function sitePath(pathname: string) {
+  return `${BASE_PATH}${pathname.startsWith('/') ? pathname : `/${pathname}`}`;
+}
+
 const SEO_MAP: Record<string, { title: string; description: string }> = {
   '/': {
     title: 'watchmypool.com — Pool Service Reporting Software',
@@ -77,14 +89,14 @@ const SEO_MAP: Record<string, { title: string; description: string }> = {
 
 export function RouterProvider({ children }: { children: ReactNode }) {
   const [location, setLocation] = useState(() => ({
-    path: window.location.pathname || '/',
+    path: appPath(window.location.pathname),
     search: window.location.search || '',
   }));
 
   useEffect(() => {
     const onPop = () => {
       setLocation({
-        path: window.location.pathname || '/',
+        path: appPath(window.location.pathname),
         search: window.location.search || '',
       });
     };
@@ -113,12 +125,13 @@ export function RouterProvider({ children }: { children: ReactNode }) {
 
   const navigate = useCallback((to: string, opts?: { replace?: boolean }) => {
     const url = new URL(to, window.location.origin);
+    const pathname = appPath(url.pathname);
     if (opts?.replace) {
-      window.history.replaceState({}, '', url.pathname + url.search);
+      window.history.replaceState({}, '', sitePath(pathname) + url.search);
     } else {
-      window.history.pushState({}, '', url.pathname + url.search);
+      window.history.pushState({}, '', sitePath(pathname) + url.search);
     }
-    setLocation({ path: url.pathname || '/', search: url.search || '' });
+    setLocation({ path: pathname, search: url.search || '' });
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
@@ -145,9 +158,10 @@ export function Link({
   onClick?: () => void;
 }) {
   const { navigate } = useRouter();
+  const href = sitePath(to);
   return (
     <a
-      href={to}
+      href={href}
       className={className}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
